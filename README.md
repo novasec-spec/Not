@@ -1,57 +1,56 @@
-# Welcome to Calculator pro finance app 👋
+# Not: Notes & Reminders
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A lightweight notes app with reminders, built with **React Native**, **Expo** and **TypeScript**. Notes are stored securely on the device, organised into folders, searchable, and can trigger local reminder notifications.
 
+![Expo](https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-blue)
 
-# Screenshots of the app
+## Features
 
-![Calculator Screen](./assets/images/calculator.jpg)
-![Currency Exchange Screen](./assets/images/currency.jpg)
-![Crypto Currencies Screen](./assets/images/crypto.jpg)
+- **Create, edit and delete notes** with a simple card layout
+- **Folders** to group related notes
+- **Instant search** across your notes
+- **Reminders**: schedule local notifications on a dedicated Android "Task Reminders" channel
+- **On-device secure storage** with `expo-secure-store` (no account or server needed)
+- **Over-the-air updates** through `expo-updates`
 
-## Get started
+## Tech stack
 
-1. Clone the repo
+React Native, Expo SDK 54, Expo Router, TypeScript, Zustand (state), expo-notifications, expo-secure-store, React Native Paper.
 
-   ```bash
-     gitclone:https://github.com/novasec-spec/CalculatorPro.git
-     cd ~/CalculatorPro
-     ```
-2. Install dependencies
+## Getting started
 
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/novasec-spec/Not.git
+cd Not
+npm install
+npx expo start
+```
 
-3. Start the app
+Open the project in [Expo Go](https://expo.dev/go) or press `a` for an Android emulator.
 
-   ```bash
-   npx expo start
-   ```
-4. Install Expo Go from playstore
+> Notification behaviour is most reliable in a [development build](https://docs.expo.dev/develop/development-builds/introduction/) or an installed APK.
 
-5. Open Expo Go and paste the url link and view the app 
+### Build an APK
 
-Enjoy 
+```bash
+npm install -g eas-cli
+eas build -p android --profile preview
+```
 
-In the output, you'll find options to open the app in a
+## Project structure
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+```
+app/          # Screens (Expo Router)
+components/   # NoteCard, SearchBar and shared UI
+store/        # Zustand note and folder store
+lib/          # Secure storage helpers
+types/        # Note, Folder and settings types
+not.js        # Notification channel, permissions and scheduling helpers
+sendnot.js    # Script for sending a test push notification via the Expo Push API
+```
 
+## Author
 
-## Learn more
-
-To learn more about developing your project with Novasec Technologies, look at the following resources:
-
-- [Novasec documentation](https://docs.novasec.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.novasec.dev/guides).
-- [Learn Novasec tutorial](https://docs.novasec.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Contact Developer](mailto:technologiesnovasec@gmail.com): View our open source platform and contribute.
-- [Discord community](https://chat.novasec.dev): Chat with Novasec users and ask questions.
+Built by [John Munga (novasec-spec)](https://github.com/novasec-spec).
